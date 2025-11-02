@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LouNoré Beauty</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Playfair Display', serif; }
+    .hidden { display: none; }
+  html {
+    scroll-behavior: smooth;
+  }
+  .filter-btn {
+    @apply bg-pink-100 text-pink-700 px-4 py-1 rounded-full text-sm hover:bg-pink-200 transition;
+  }
+
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+
+  <header class="flex justify-between items-center p-6 bg-pink-100">
+  <h1 class="text-3xl font-bold text-pink-600">LouNoré</h1>
+  <nav class="space-x-4">
+    <a href="#shop" class="text-pink-600 hover:underline">Shop</a>
+   <a href="#about" class="text-pink-600 hover:underline">About</a>
+    <a href="account.html" class="text-pink-600 hover:underline">Account</a>
+    <a href="cart.html" class="text-pink-600 hover:underline">
+      Cart (<span id="cart-count">0</span>)
+    </a>
+  </nav>
+</header>
+
+
+  <!-- Hero Banner -->
+  <section class="text-center py-12 bg-pink-50">
+    <h2 class="text-4xl font-bold">Best Sale Glow Serum</h2>
+    <p class="mt-2 text-lg text-gray-600">Reveal your radiance with LouNoré</p>
+    <img src="Sérum autobronzant à l'acide hyaluronique.jpg" alt="Glow Serum" class="mx-auto mt-6 w-64 rounded shadow-md" />
+    <button onclick="showSection('products')" class="mt-6 bg-pink-500 text-white px-6 py-2 rounded">Shop Now</button>
+  </section>
+
+
+  <!-- Category Grid -->
+  <section class="grid grid-cols-2 md:grid-cols-3 gap-4 p-6">
+    <div class="bg-red-100 p-4 rounded text-center font-semibold">
+      <img src="images/skincare.jpg" class="mx-auto w-20 mb-2" />
+      Skincare
+    </div>
+    <div class="bg-yellow-100 p-4 rounded text-center font-semibold">
+      <img src="images/makeup.jpg" class="mx-auto w-20 mb-2" />
+      Makeup
+    </div>
+    <div class="bg-blue-100 p-4 rounded text-center font-semibold">
+      <img src="images/fragrance.jpg" class="mx-auto w-20 mb-2" />
+      Fragrances
+    </div>
+    <div class="bg-green-100 p-4 rounded text-center font-semibold">
+      <img src="images/haircare.jpg" class="mx-auto w-20 mb-2" />
+      Haircare
+    </div>
+    <div class="bg-purple-100 p-4 rounded text-center font-semibold">
+      <img src="images/tools.jpg" class="mx-auto w-20 mb-2" />
+      Tools
+    </div>
+    <div class="bg-pink-100 p-4 rounded text-center font-semibold">
+      <img src="images/bundles.jpg" class="mx-auto w-20 mb-2" />
+      Bundles
+    </div>
+  </section>
+
+  <!-- Shop Section -->
+<section id="shop" class="section py-12 px-6 md:px-20 bg-white">
+  <h2 class="text-3xl font-bold text-pink-600 mb-6 text-center">Shop LouNoré</h2>
+
+  <!-- Category Filters -->
+  <div class="flex flex-wrap gap-3 justify-center mb-6">
+    <button onclick="filterCategory('all')" class="filter-btn">All</button>
+    <button onclick="filterCategory('skincare')" class="filter-btn">Skincare</button>
+    <button onclick="filterCategory('makeup')" class="filter-btn">Makeup</button>
+    <button onclick="filterCategory('fragrances')" class="filter-btn">Fragrances</button>
+    <button onclick="filterCategory('haircare')" class="filter-btn">Haircare</button>
+    <button onclick="filterCategory('tools')" class="filter-btn">Tools</button>
+    <button onclick="filterCategory('bundles')" class="filter-btn">Bundles</button>
+  </div>
+
+  <!-- Sort Options -->
+  <div class="flex justify-center mb-6">
+    <select onchange="sortProducts(this.value)" class="border border-pink-300 rounded px-4 py-2 text-pink-600">
+      <option value="default">Sort by</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="name-asc">Name: A–Z</option>
+      <option value="name-desc">Name: Z–A</option>
+    </select>
+  </div>
+
+  <!-- Product Grid -->
+  <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+</section>
+  
+
+  <!-- Product Grid -->
+  <section id="best-sellers" class="section p-6">
+    <h2 class="text-2xl font-bold mb-4">Best Sellers</h2>
+    <div id="best-sellers-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+  </section>
+  
+
+  <!-- Cart Section -->
+<section id="cart" class="section hidden p-6">
+  <h2 class="text-2xl font-bold mb-4">Your Cart</h2>
+  <div id="cart-items" class="space-y-2"></div>
+  <p class="mt-4 text-lg">Total: ₱<span id="cart-total">0</span></p>
+  <button id="gcash-pay" class="mt-4 bg-pink-500 text-white px-6 py-2 rounded">Pay with GCash</button>
+</section>
+
+<!-- Confirmation Section -->
+<section id="confirmation" class="section hidden text-center py-12">
+  <h2 class="text-2xl font-bold text-pink-600">Thank You!</h2>
+  <p class="text-lg text-gray-600">Your order has been placed. You’re glowing!</p>
+</section>
+
+<!-- About Section -->
+<section id="about" class="bg-pink-50 py-12 px-6 md:px-20 text-center">
+  <h2 class="text-3xl font-bold text-pink-600 mb-4">A New Philosophy on Beauty</h2>
+  <p class="text-gray-700 text-lg max-w-3xl mx-auto">
+  <section id="about" class="bg-pink-50 py-12 px-6 text-center">
+  <!-- Your About content here -->
+    LouNoré is more than skincare — it's a reflection of truth, elegance, and intention.
+    We craft products rooted in science and simplicity, designed to help you glow from within.
+    Every formula is made with care, every detail shaped by our belief that beauty should feel authentic, effortless, and empowering.
+  </p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

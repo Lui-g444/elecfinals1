@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart – LouNoré</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-gray-800 p-6">
+  <h1 class="text-3xl font-bold text-pink-600 mb-4">
+  Your Cart <span id="cart-count" class="text-sm text-gray-500">(0)</span>
+</h1>
+  <div id="cart-items" class="space-y-2"></div>
+  <p class="mt-4 text-lg">Total: ₱<span id="cart-total">0</span></p>
+
+  <button id="gcash-pay" class="mt-4 bg-pink-500 text-white px-6 py-2 rounded">Pay with GCash</button>
+  <button onclick="placeOrder()" class="mt-4 bg-pink-500 text-white px-6 py-2 rounded">Place Order</button>
+
+<section id="confirmation" class="hidden text-center mt-8 transition-opacity duration-500 opacity-0">
+  <h2 class="text-2xl font-bold text-pink-600">Thank You!</h2>
+  <p class="text-lg text-gray-600">Your order has been placed. You’re glowing!</p>
+   <!-- 🧾 Order Summary -->
+  <div id="order-summary" class="bg-gray-50 p-4 rounded shadow text-left max-w-md mx-auto">
+    <h3 class="text-lg font-semibold mb-2">Order Summary</h3>
+    <ul id="order-items" class="list-disc pl-5 text-gray-700"></ul>
+    <p class="mt-2 font-bold text-pink-600">Total: ₱<span id="order-total">0</span></p>
+  </div>
+
+  <a href="index.html" class="mt-4 inline-block bg-pink-500 text-white px-6 py-2 rounded">Back to Shop</a>
+</section>
+<a href="orders.html" class="mt-4 inline-block text-pink-600 underline">View My Orders</a>
+
+  <!-- ✅ Correct script placement -->
+  <script src="script.js" defer></script>
+</body>
+</html>

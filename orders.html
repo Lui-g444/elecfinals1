@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders – LouNoré</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-gray-800 p-6">
+  <h1 class="text-3xl font-bold text-pink-600 mb-6">My Orders</h1>
+  <div id="orders-list" class="space-y-6"></div>
+
+  <a href="index.html" class="mt-8 inline-block bg-pink-500 text-white px-6 py-2 rounded">Back to Shop</a>
+
+  <script>
+    const history = JSON.parse(localStorage.getItem("orderHistory")) || [];
+    const container = document.getElementById("orders-list");
+
+    if (history.length === 0) {
+      container.innerHTML = `<p class="text-gray-500">You haven’t placed any orders yet.</p>`;
+    } else {
+      history.forEach((order, index) => {
+        const total = order.items.reduce((sum, item) => sum + item.price, 0);
+        const div = document.createElement("div");
+        div.className = "bg-gray-50 p-4 rounded shadow";
+
+        div.innerHTML = `
+          <h2 class="font-semibold text-pink-600">Order #${index + 1}</h2>
+          <p class="text-sm text-gray-500">Placed on ${new Date(order.date).toLocaleString()}</p>
+          <ul class="list-disc pl-5 mt-2 text-gray-700">
+            ${order.items.map(item => `<li>${item.name} – ₱${item.price}</li>`).join("")}
+          </ul>
+          <p class="mt-2 font-bold text-pink-600">Total: ₱${total}</p>
+        `;
+        container.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>
